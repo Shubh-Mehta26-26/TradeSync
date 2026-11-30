@@ -50,12 +50,23 @@ app.include_router(capital.router)
 app.include_router(approvals.router)
 app.include_router(dashboard.router)
 app.include_router(ledger.router)
-schema_heads = set(ScriptDirectory(str(Path(__file__).resolve().parents[1] / "migrations"))
-                   .get_heads())
+
+schema_heads: set[str] = set()
+try:
+    migrations_path = Path(__file__).resolve().parents[1] / "migrations"
+    if migrations_path.is_dir():
+        schema_heads = set(ScriptDirectory(str(migrations_path)).get_heads())
+except Exception as exc:
+    logger.warning("Could not read schema heads: %s", exc)
 
 
 class ServiceStatus(BaseModel):
     status: Literal["ok", "ready", "unavailable"]
+
+
+@app.get("/")
+def root():
+    return {"status": "ok", "service": "TradeSync API", "version": "1.0.0"}
 
 
 @app.get("/healthz", response_model=ServiceStatus)
