@@ -113,10 +113,25 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   if (!res.ok) {
     let errorDetail = "An unexpected error occurred";
     try {
-      const err = await res.json();
-      errorDetail = err.detail || err.message || JSON.stringify(err);
+      const rawText = await res.text();
+      try {
+        const err = JSON.parse(rawText);
+        if (typeof err.detail === "string") {
+          errorDetail = err.detail;
+        } else if (Array.isArray(err.detail)) {
+          errorDetail = err.detail.map((d: any) => d.msg || JSON.stringify(d)).join(", ");
+        } else if (err.detail) {
+          errorDetail = JSON.stringify(err.detail);
+        } else if (err.message) {
+          errorDetail = err.message;
+        } else {
+          errorDetail = rawText;
+        }
+      } catch {
+        errorDetail = rawText || res.statusText || "Request failed";
+      }
     } catch {
-      errorDetail = await res.text();
+      errorDetail = res.statusText || "Request failed";
     }
     throw new Error(errorDetail);
   }
