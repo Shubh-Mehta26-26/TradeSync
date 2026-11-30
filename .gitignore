@@ -1,0 +1,34 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Python
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+*.tsbuildinfo
+
+# Storage, logs, and local data
+data/
+storage/
+evidence/
+*.log
+backups/
+coverage/
+test-results/
+playwright-report/
+
+# Starter blueprint copy
+TradeSync_Project_Blueprint/
