@@ -14,15 +14,15 @@
 
 :root {
   color-scheme: dark;
-  --background: #070c16;
-  --surface: #0f172a;
-  --line: #1e293b;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --positive: #34d399;
-  --negative: #fb7185;
-  --attention: #fbbf24;
-  --brand: #38bdf8;
+  --background: #09090b;
+  --surface: #121216;
+  --line: #27272a;
+  --text: #fafafa;
+  --muted: #a1a1aa;
+  --positive: #10b981;
+  --negative: #f43f5e;
+  --attention: #f59e0b;
+  --brand: #6366f1;
 }
 
 body {

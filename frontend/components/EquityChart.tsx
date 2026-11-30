@@ -40,13 +40,13 @@ export default function EquityChart({ dailyPnLs }: EquityChartProps) {
 
   if (dailyPnLs.length === 0) {
     return (
-      <div className="bg-[#0d1526]/90 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[210px] animate-fade-in-up">
-        <div className="w-11 h-11 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-3">
+      <div className="bg-[#121216]/90 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[210px] animate-fade-in-up">
+        <div className="w-11 h-11 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-3">
           <TrendingUp className="w-5 h-5" />
         </div>
-        <p className="text-sm font-semibold text-slate-200">Cumulative P&L Curve</p>
-        <p className="text-xs text-slate-400 mt-1 max-w-sm">
-          Log your first trading session using <span className="text-emerald-400 font-medium">+ Daily P&amp;L</span> to visualize your partnership equity trajectory.
+        <p className="text-sm font-semibold text-zinc-100">Cumulative P&amp;L Curve</p>
+        <p className="text-xs text-zinc-400 mt-1 max-w-sm">
+          Log your first trading session using <span className="text-indigo-400 font-medium">+ Daily P&amp;L</span> to visualize your partnership equity trajectory.
         </p>
       </div>
     );
@@ -90,7 +90,7 @@ export default function EquityChart({ dailyPnLs }: EquityChartProps) {
   const activePoint = hoveredIdx !== null ? series[hoveredIdx] : latest;
 
   return (
-    <div className="bg-[#0d1526]/90 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-5 shadow-xl relative overflow-hidden animate-fade-in-up">
+    <div className="bg-[#121216]/90 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-5 shadow-xl relative overflow-hidden animate-fade-in-up">
       {/* Subtle ambient glow */}
       <div
         className={`pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full blur-3xl opacity-15 ${
@@ -112,15 +112,15 @@ export default function EquityChart({ dailyPnLs }: EquityChartProps) {
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-bold text-white">Cumulative P&amp;L Trajectory</h3>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700/70">
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800/90 text-zinc-300 border border-white/[0.08]">
                 {series.length} {series.length === 1 ? "session" : "sessions"}
               </span>
             </div>
             {activePoint && (
               <div className="flex items-center gap-3 text-xs mt-0.5">
-                <span className="text-slate-400 font-mono-num">{activePoint.date}</span>
-                <span className="text-slate-600">•</span>
-                <span className="text-slate-400">
+                <span className="text-zinc-400 font-mono-num">{activePoint.date}</span>
+                <span className="text-zinc-600">•</span>
+                <span className="text-zinc-400">
                   Day:{" "}
                   <strong
                     className={`font-mono-num ${
@@ -130,8 +130,8 @@ export default function EquityChart({ dailyPnLs }: EquityChartProps) {
                     {activePoint.daily >= 0 ? "+" : ""}₹{activePoint.daily.toFixed(2)}
                   </strong>
                 </span>
-                <span className="text-slate-600">•</span>
-                <span className="text-slate-400">
+                <span className="text-zinc-600">•</span>
+                <span className="text-zinc-400">
                   Cumulative:{" "}
                   <strong
                     className={`font-mono-num ${
@@ -152,7 +152,7 @@ export default function EquityChart({ dailyPnLs }: EquityChartProps) {
           className={`text-[11px] px-2.5 py-1 rounded-lg border transition-all font-medium ${
             showPending
               ? "bg-amber-500/10 border-amber-500/30 text-amber-300 hover:bg-amber-500/20"
-              : "bg-slate-800/70 border-slate-700 text-slate-400 hover:text-white"
+              : "bg-zinc-800/70 border-zinc-700 text-zinc-400 hover:text-white"
           }`}
         >
           {showPending ? "Showing: All (incl. Pending)" : "Showing: Approved Only"}
