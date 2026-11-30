@@ -464,10 +464,6 @@ export default function Home() {
               {authMode === "login" ? "Sign In" : "Create Account"}
             </button>
           </form>
-
-          <div className="mt-6 pt-4 border-t border-[#26354a]/60 text-xs text-slate-400 text-center leading-relaxed">
-            ₹10,000 total capital defaults (₹5,000 each) • 50:50 equal P&L sharing • Asia/Kolkata IST • Zero broker credentials needed
-          </div>
         </div>
       </main>
     );
