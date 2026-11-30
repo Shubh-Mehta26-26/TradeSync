@@ -1,10 +1,14 @@
 import logging
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
+from alembic import command
+from alembic.config import Config
 from alembic.migration import MigrationContext
 from alembic.script import ScriptDirectory
 from fastapi import FastAPI, Response
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -12,7 +16,33 @@ from tradesync.db import engine
 from tradesync.routers import approvals, auth, capital, dashboard, ledger, partnerships, trades
 
 logger = logging.getLogger(__name__)
-app = FastAPI(title="TradeSync API", version="1.0.0")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Auto-apply database migrations on startup when connected to a database
+    try:
+        backend_dir = Path(__file__).resolve().parents[1]
+        alembic_ini = backend_dir / "alembic.ini"
+        if alembic_ini.is_file():
+            cfg = Config(str(alembic_ini))
+            cfg.set_main_option("script_location", str(backend_dir / "migrations"))
+            command.upgrade(cfg, "head")
+            logger.info("Database migrations applied successfully")
+    except Exception as e:
+        logger.warning("Startup migration check skipped or failed: %s", e)
+    yield
+
+
+app = FastAPI(title="TradeSync API", version="1.0.0", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(auth.router)
 app.include_router(partnerships.router)
 app.include_router(trades.router)

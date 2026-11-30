@@ -24,6 +24,11 @@ for candidate in [
 
 raw_url = os.environ.get("DATABASE_URL")
 if raw_url:
+    # Normalize postgres URL to psycopg (psycopg3) driver for SQLAlchemy
+    if raw_url.startswith("postgres://"):
+        raw_url = raw_url.replace("postgres://", "postgresql+psycopg://", 1)
+    elif raw_url.startswith("postgresql://"):
+        raw_url = raw_url.replace("postgresql://", "postgresql+psycopg://", 1)
     database_url = raw_url
 else:
     database_url = URL.create(
@@ -35,7 +40,7 @@ else:
         database=os.environ.get("DB_NAME", "tradesync"),
     )
 
-engine = create_engine(database_url, pool_pre_ping=True, connect_args={"connect_timeout": 2})
+engine = create_engine(database_url, pool_pre_ping=True, connect_args={"connect_timeout": 5})
 SessionLocal = sessionmaker(bind=engine)
 
 
