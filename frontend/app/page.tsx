@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useCallback } from "react";
 import {
@@ -371,9 +371,9 @@ export default function Home() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0f1419] text-slate-300">
+      <div className="min-h-screen flex items-center justify-center bg-[#0b1220] text-slate-300">
         <div className="flex items-center gap-3">
-          <RefreshCw className="animate-spin w-6 h-6 text-teal-300" />
+          <RefreshCw className="animate-spin w-6 h-6 text-emerald-400" />
           <span className="text-lg tracking-wide font-medium">Loading TradeSync...</span>
         </div>
       </div>
@@ -383,10 +383,10 @@ export default function Home() {
   // Not Logged In View
   if (!user) {
     return (
-      <main className="min-h-screen flex flex-col justify-center items-center px-4 py-12 bg-[#0f1419] text-slate-100">
-        <div className="w-full max-w-md bg-[#171e26] border border-[#26303d] rounded-2xl p-8 shadow-2xl">
+      <main className="min-h-screen flex flex-col justify-center items-center px-4 py-12 bg-[#0b1220] text-slate-100">
+        <div className="w-full max-w-md bg-[#131e30] border border-[#26354a] rounded-2xl p-8 shadow-2xl">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/25 flex items-center justify-center text-teal-300">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
@@ -395,11 +395,11 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex border-b border-[#26303d] mb-6">
+          <div className="flex border-b border-[#26354a] mb-6">
             <button
               onClick={() => { setAuthMode("login"); setAuthError(null); }}
               className={`flex-1 pb-3 text-sm font-semibold border-b-2 transition-colors ${
-                authMode === "login" ? "border-teal-500/60 text-teal-300" : "border-transparent text-slate-400 hover:text-slate-200"
+                authMode === "login" ? "border-emerald-400 text-emerald-400" : "border-transparent text-slate-400 hover:text-slate-200"
               }`}
             >
               Sign In
@@ -407,7 +407,7 @@ export default function Home() {
             <button
               onClick={() => { setAuthMode("register"); setAuthError(null); }}
               className={`flex-1 pb-3 text-sm font-semibold border-b-2 transition-colors ${
-                authMode === "register" ? "border-teal-500/60 text-teal-300" : "border-transparent text-slate-400 hover:text-slate-200"
+                authMode === "register" ? "border-emerald-400 text-emerald-400" : "border-transparent text-slate-400 hover:text-slate-200"
               }`}
             >
               Register
@@ -431,7 +431,7 @@ export default function Home() {
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="e.g. Partner A"
-                  className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-500/60"
+                  className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400"
                 />
               </div>
             )}
@@ -443,7 +443,7 @@ export default function Home() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="partner@example.com"
-                className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-500/60"
+                className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400"
               />
             </div>
             <div>
@@ -453,13 +453,13 @@ export default function Home() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
-                className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-500/60"
+                placeholder="••••••••"
+                className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400"
               />
             </div>
             <button
               type="submit"
-              className="w-full py-2.5 mt-2 rounded-lg bg-teal-600/90 hover:bg-teal-500/90 text-slate-50 font-semibold text-sm transition-colors shadow-lg shadow-teal-900/25"
+              className="w-full py-2.5 mt-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#0b1220] font-semibold text-sm transition-colors shadow-lg shadow-emerald-500/20"
             >
               {authMode === "login" ? "Sign In" : "Create Account"}
             </button>
@@ -472,9 +472,9 @@ export default function Home() {
   // Logged In but No Active Partnership View
   if (!dashboard && partnerships.length === 0) {
     return (
-      <div className="min-h-screen bg-[#0f1419] text-slate-100 flex flex-col items-center justify-center p-6">
-        <div className="w-full max-w-lg bg-[#171e26] border border-[#26303d] rounded-2xl p-8 text-center">
-          <Building2 className="w-12 h-12 text-teal-300 mx-auto mb-4" />
+      <div className="min-h-screen bg-[#0b1220] text-slate-100 flex flex-col items-center justify-center p-6">
+        <div className="w-full max-w-lg bg-[#131e30] border border-[#26354a] rounded-2xl p-8 text-center">
+          <Building2 className="w-12 h-12 text-emerald-400 mx-auto mb-4" />
           <h2 className="text-2xl font-bold mb-2">Welcome, {user.display_name}!</h2>
           <p className="text-slate-400 text-sm mb-6">
             You don't belong to any partnership yet. Create a new partnership with your friend or accept an invitation token.
@@ -483,14 +483,14 @@ export default function Home() {
           <div className="space-y-4">
             <button
               onClick={() => setShowCreatePartModal(true)}
-              className="w-full py-3 rounded-xl bg-teal-600/90 hover:bg-teal-500/90 text-slate-50 font-semibold text-sm transition-colors shadow-lg shadow-teal-900/25"
+              className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0b1220] font-semibold text-sm transition-colors shadow-lg shadow-emerald-500/20"
             >
-              Create New Partnership (â‚¹5,000 each)
+              Create New Partnership (₹5,000 each)
             </button>
 
             <div className="relative my-4">
-              <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-[#26303d]"></div></div>
-              <div className="relative flex justify-center text-xs uppercase"><span className="bg-[#171e26] px-2 text-slate-500">Or Join</span></div>
+              <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-[#26354a]"></div></div>
+              <div className="relative flex justify-center text-xs uppercase"><span className="bg-[#131e30] px-2 text-slate-500">Or Join</span></div>
             </div>
 
             <form onSubmit={handleAcceptInvite} className="flex gap-2">
@@ -500,11 +500,11 @@ export default function Home() {
                 value={acceptTokenInput}
                 onChange={(e) => setAcceptTokenInput(e.target.value)}
                 placeholder="Paste Invitation Token..."
-                className="flex-1 bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-500/60"
+                className="flex-1 bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400"
               />
               <button
                 type="submit"
-                className="px-4 py-2 rounded-lg bg-[#26303d] hover:bg-slate-700 text-white font-medium text-sm transition-colors"
+                className="px-4 py-2 rounded-lg bg-[#26354a] hover:bg-slate-700 text-white font-medium text-sm transition-colors"
               >
                 Accept
               </button>
@@ -519,7 +519,7 @@ export default function Home() {
         {/* Create Partnership Modal */}
         {showCreatePartModal && (
           <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-            <div className="w-full max-w-md bg-[#171e26] border border-[#26303d] rounded-2xl p-6 shadow-2xl">
+            <div className="w-full max-w-md bg-[#131e30] border border-[#26354a] rounded-2xl p-6 shadow-2xl">
               <h3 className="text-lg font-bold text-white mb-4">Create Partnership</h3>
               <form onSubmit={handleCreatePartnership} className="space-y-4">
                 <div>
@@ -529,43 +529,43 @@ export default function Home() {
                     required
                     value={partName}
                     onChange={(e) => setPartName(e.target.value)}
-                    className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white"
+                    className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs text-slate-300 mb-1">Partner A Capital (â‚¹)</label>
+                    <label className="block text-xs text-slate-300 mb-1">Partner A Capital (₹)</label>
                     <input
                       type="number"
                       value={capA}
                       onChange={(e) => setCapA(e.target.value)}
-                      className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white"
+                      className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-slate-300 mb-1">Partner B Capital (â‚¹)</label>
+                    <label className="block text-xs text-slate-300 mb-1">Partner B Capital (₹)</label>
                     <input
                       type="number"
                       value={capB}
                       onChange={(e) => setCapB(e.target.value)}
-                      className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white"
+                      className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white"
                     />
                   </div>
                 </div>
-                <div className="text-xs text-slate-400 bg-[#0f1419] p-3 rounded-lg border border-[#26303d]/60">
-                  Default split: 50.00% / 50.00% â€¢ Total initial: â‚¹{(parseFloat(capA) || 0) + (parseFloat(capB) || 0)}
+                <div className="text-xs text-slate-400 bg-[#0b1220] p-3 rounded-lg border border-[#26354a]/60">
+                  Default split: 50.00% / 50.00% • Total initial: ₹{(parseFloat(capA) || 0) + (parseFloat(capB) || 0)}
                 </div>
                 <div className="flex gap-2 pt-2">
                   <button
                     type="button"
                     onClick={() => setShowCreatePartModal(false)}
-                    className="flex-1 py-2 rounded-lg bg-[#26303d] text-slate-300 text-sm hover:bg-slate-700"
+                    className="flex-1 py-2 rounded-lg bg-[#26354a] text-slate-300 text-sm hover:bg-slate-700"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="flex-1 py-2 rounded-lg bg-teal-600/90 text-slate-50 font-semibold text-sm hover:bg-teal-500/90"
+                    className="flex-1 py-2 rounded-lg bg-emerald-500 text-[#0b1220] font-semibold text-sm hover:bg-emerald-400"
                   >
                     Create
                   </button>
@@ -582,28 +582,28 @@ export default function Home() {
   const isPositive = netNum >= 0;
 
   return (
-    <div className="min-h-screen bg-[#0f1419] text-slate-100 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#0b1220] text-slate-100 flex flex-col font-sans">
       {/* Top Header */}
-      <header className="border-b border-[#26303d] bg-[#171e26]/80 backdrop-blur sticky top-0 z-40 px-6 py-3.5 flex items-center justify-between">
+      <header className="border-b border-[#26354a] bg-[#131e30]/80 backdrop-blur sticky top-0 z-40 px-6 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-teal-500/10 border border-teal-500/25 flex items-center justify-center text-teal-300 font-bold">
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold">
               TS
             </div>
             <div>
               <span className="font-bold text-base tracking-tight text-white block">TradeSync</span>
-              <span className="text-[10px] text-teal-300 uppercase tracking-widest font-semibold">
+              <span className="text-[10px] text-emerald-400 uppercase tracking-widest font-semibold">
                 {dashboard?.partnership_name}
               </span>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#0f1419] p-1 rounded-xl border border-[#26303d]">
+          <nav className="hidden md:flex items-center gap-1 bg-[#0b1220] p-1 rounded-xl border border-[#26354a]">
             <button
               onClick={() => setActiveTab("dashboard")}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                activeTab === "dashboard" ? "bg-[#171e26] text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
+                activeTab === "dashboard" ? "bg-[#131e30] text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
               }`}
             >
               Dashboard
@@ -611,7 +611,7 @@ export default function Home() {
             <button
               onClick={() => setActiveTab("journal")}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                activeTab === "journal" ? "bg-[#171e26] text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
+                activeTab === "journal" ? "bg-[#131e30] text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
               }`}
             >
               Journal ({dailyPnLs.length})
@@ -619,12 +619,12 @@ export default function Home() {
             <button
               onClick={() => setActiveTab("approvals")}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all relative ${
-                activeTab === "approvals" ? "bg-[#171e26] text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
+                activeTab === "approvals" ? "bg-[#131e30] text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
               }`}
             >
               Approvals
               {approvals.length > 0 && (
-                <span className="ml-1.5 px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200/80 text-[10px] font-bold">
+                <span className="ml-1.5 px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-bold">
                   {approvals.length}
                 </span>
               )}
@@ -632,7 +632,7 @@ export default function Home() {
             <button
               onClick={() => setActiveTab("ledger")}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                activeTab === "ledger" ? "bg-[#171e26] text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
+                activeTab === "ledger" ? "bg-[#131e30] text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
               }`}
             >
               Ledger ({ledger.length})
@@ -645,14 +645,14 @@ export default function Home() {
           <button
             onClick={() => activePartnershipId && loadData(activePartnershipId)}
             title="Refresh Data"
-            className="p-2 rounded-lg bg-[#0f1419] border border-[#26303d] text-slate-400 hover:text-white transition-colors"
+            className="p-2 rounded-lg bg-[#0b1220] border border-[#26354a] text-slate-400 hover:text-white transition-colors"
           >
-            <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-teal-300" : ""}`} />
+            <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-emerald-400" : ""}`} />
           </button>
 
           <button
             onClick={() => setShowInviteModal(true)}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0f1419] border border-[#26303d] hover:border-slate-500 text-xs font-medium text-slate-300 transition-colors"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0b1220] border border-[#26354a] hover:border-slate-500 text-xs font-medium text-slate-300 transition-colors"
           >
             <Users className="w-3.5 h-3.5 text-sky-400" />
             <span>Invite Partner</span>
@@ -665,22 +665,22 @@ export default function Home() {
               }
               setShowCapitalModal(true);
             }}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0f1419] border border-[#26303d] hover:border-slate-500 text-xs font-medium text-slate-300 transition-colors"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0b1220] border border-[#26354a] hover:border-slate-500 text-xs font-medium text-slate-300 transition-colors"
           >
-            <Wallet className="w-3.5 h-3.5 text-indigo-300/85" />
+            <Wallet className="w-3.5 h-3.5 text-purple-400" />
             <span>Capital</span>
           </button>
 
           <button
             onClick={() => setShowQuickModal(true)}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-teal-600/90 hover:bg-teal-500/90 text-slate-50 text-xs font-bold transition-all shadow-md shadow-teal-900/25"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#0b1220] text-xs font-bold transition-all shadow-md shadow-emerald-500/20"
           >
             <PlusCircle className="w-4 h-4" />
             <span>+ Daily P&L</span>
           </button>
 
           {/* User Profile Badge */}
-          <div className="flex items-center gap-2 pl-2 border-l border-[#26303d]">
+          <div className="flex items-center gap-2 pl-2 border-l border-[#26354a]">
             <div className="w-7 h-7 rounded-full bg-slate-700 flex items-center justify-center text-xs font-semibold text-white">
               {user.display_name.charAt(0).toUpperCase()}
             </div>
@@ -700,21 +700,21 @@ export default function Home() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
         {/* Alerts / Feedback */}
         {actionSuccess && (
-          <div className="p-3.5 rounded-xl bg-teal-500/10 border border-teal-500/25 text-emerald-300 text-xs flex items-center justify-between shadow-lg">
+          <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center justify-between shadow-lg">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-teal-300" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span className="font-medium">{actionSuccess}</span>
             </div>
-            <button onClick={() => setActionSuccess(null)} className="text-teal-300 hover:text-white font-bold ml-2">âœ•</button>
+            <button onClick={() => setActionSuccess(null)} className="text-emerald-400 hover:text-white font-bold ml-2">✕</button>
           </div>
         )}
         {actionError && (
-          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-400/20 text-rose-300 text-xs flex items-center justify-between shadow-lg">
+          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center justify-between shadow-lg">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-rose-300/90" />
+              <AlertTriangle className="w-4 h-4 text-rose-400" />
               <span className="font-medium">{actionError}</span>
             </div>
-            <button onClick={() => setActionError(null)} className="text-rose-300/90 hover:text-white font-bold ml-2">âœ•</button>
+            <button onClick={() => setActionError(null)} className="text-rose-400 hover:text-white font-bold ml-2">✕</button>
           </div>
         )}
 
@@ -723,62 +723,62 @@ export default function Home() {
           <div className="space-y-6">
             {/* Top Stat Cards */}
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              <div className="bg-[#171e26] border border-[#26303d] rounded-xl p-4">
+              <div className="bg-[#131e30] border border-[#26354a] rounded-xl p-4">
                 <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider block mb-1">
                   Recorded Equity
                 </span>
                 <span className="text-2xl font-bold text-white tracking-tight">
-                  â‚¹{dashboard?.recorded_equity}
+                  ₹{dashboard?.recorded_equity}
                 </span>
                 <span className="text-[10px] text-slate-500 block mt-1">Sum of member balances</span>
               </div>
 
-              <div className="bg-[#171e26] border border-[#26303d] rounded-xl p-4">
+              <div className="bg-[#131e30] border border-[#26354a] rounded-xl p-4">
                 <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider block mb-1">
                   Net Trading P&L
                 </span>
-                <span className={`text-2xl font-bold tracking-tight ${isPositive ? "text-teal-300" : "text-rose-300/90"}`}>
-                  {isPositive ? "+" : ""}â‚¹{dashboard?.net_pnl}
+                <span className={`text-2xl font-bold tracking-tight ${isPositive ? "text-emerald-400" : "text-rose-400"}`}>
+                  {isPositive ? "+" : ""}₹{dashboard?.net_pnl}
                 </span>
                 <span className="text-[10px] text-slate-500 block mt-1">Approved trading total</span>
               </div>
 
-              <div className="bg-[#171e26] border border-[#26303d] rounded-xl p-4">
+              <div className="bg-[#131e30] border border-[#26354a] rounded-xl p-4">
                 <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider block mb-1">
                   Gross Profit
                 </span>
-                <span className="text-xl font-bold text-teal-300 tracking-tight">
-                  â‚¹{dashboard?.gross_profit}
+                <span className="text-xl font-bold text-emerald-400 tracking-tight">
+                  ₹{dashboard?.gross_profit}
                 </span>
                 <span className="text-[10px] text-slate-500 block mt-1">Winning trades</span>
               </div>
 
-              <div className="bg-[#171e26] border border-[#26303d] rounded-xl p-4">
+              <div className="bg-[#131e30] border border-[#26354a] rounded-xl p-4">
                 <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider block mb-1">
                   Gross Loss
                 </span>
-                <span className="text-xl font-bold text-rose-300/90 tracking-tight">
-                  â‚¹{dashboard?.gross_loss}
+                <span className="text-xl font-bold text-rose-400 tracking-tight">
+                  ₹{dashboard?.gross_loss}
                 </span>
                 <span className="text-[10px] text-slate-500 block mt-1">Losing trades</span>
               </div>
 
-              <div className="bg-[#171e26] border border-[#26303d] rounded-xl p-4">
+              <div className="bg-[#131e30] border border-[#26354a] rounded-xl p-4">
                 <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider block mb-1">
                   Broker Charges
                 </span>
-                <span className="text-xl font-bold text-amber-200/85 tracking-tight">
-                  â‚¹{dashboard?.charges}
+                <span className="text-xl font-bold text-amber-400 tracking-tight">
+                  ₹{dashboard?.charges}
                 </span>
                 <span className="text-[10px] text-slate-500 block mt-1">Itemized fees</span>
               </div>
 
-              <div className="bg-[#171e26] border border-[#26303d] rounded-xl p-4">
+              <div className="bg-[#131e30] border border-[#26354a] rounded-xl p-4">
                 <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider block mb-1">
                   Withdrawals
                 </span>
-                <span className="text-xl font-bold text-indigo-300/85 tracking-tight">
-                  â‚¹{dashboard?.withdrawals}
+                <span className="text-xl font-bold text-purple-400 tracking-tight">
+                  ₹{dashboard?.withdrawals}
                 </span>
                 <span className="text-[10px] text-slate-500 block mt-1">Capital outflows</span>
               </div>
@@ -787,7 +787,7 @@ export default function Home() {
             {/* Partner Balance Cards (2 Partners) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {dashboard?.partner_balances?.map((partner, idx) => (
-                <div key={partner.user_id} className="bg-[#171e26] border border-[#26303d] rounded-2xl p-5 shadow-lg relative overflow-hidden">
+                <div key={partner.user_id} className="bg-[#131e30] border border-[#26354a] rounded-2xl p-5 shadow-lg relative overflow-hidden">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-base text-white">
@@ -805,34 +805,34 @@ export default function Home() {
                     </div>
                     <div className="text-right">
                       <span className="text-xs text-slate-400 block">Available Balance</span>
-                      <span className="text-2xl font-extrabold text-white">â‚¹{partner.balance}</span>
+                      <span className="text-2xl font-extrabold text-white">₹{partner.balance}</span>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-4 gap-2 pt-3 border-t border-[#26303d]/80 text-xs text-center">
-                    <div className="bg-[#0f1419] p-2.5 rounded-xl border border-[#26303d]/50">
+                  <div className="grid grid-cols-4 gap-2 pt-3 border-t border-[#26354a]/80 text-xs text-center">
+                    <div className="bg-[#0b1220] p-2.5 rounded-xl border border-[#26354a]/50">
                       <span className="text-[10px] text-slate-400 block mb-0.5">Capital Contributed</span>
-                      <span className="font-semibold text-white">â‚¹{partner.total_contributions}</span>
+                      <span className="font-semibold text-white">₹{partner.total_contributions}</span>
                     </div>
-                    <div className="bg-[#0f1419] p-2.5 rounded-xl border border-[#26303d]/50">
+                    <div className="bg-[#0b1220] p-2.5 rounded-xl border border-[#26354a]/50">
                       <span className="text-[10px] text-slate-400 block mb-0.5">Allocated Net P&L</span>
-                      <span className={`font-semibold ${parseFloat(partner.allocated_net_pnl) >= 0 ? "text-teal-300" : "text-rose-300/90"}`}>
-                        {parseFloat(partner.allocated_net_pnl) >= 0 ? "+" : ""}â‚¹{partner.allocated_net_pnl}
+                      <span className={`font-semibold ${parseFloat(partner.allocated_net_pnl) >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
+                        {parseFloat(partner.allocated_net_pnl) >= 0 ? "+" : ""}₹{partner.allocated_net_pnl}
                       </span>
                     </div>
-                    <div className="bg-[#0f1419] p-2.5 rounded-xl border border-[#26303d]/50">
+                    <div className="bg-[#0b1220] p-2.5 rounded-xl border border-[#26354a]/50">
                       <span className="text-[10px] text-slate-400 block mb-0.5">Withdrawals</span>
-                      <span className="font-semibold text-indigo-200/85">â‚¹{partner.withdrawals}</span>
+                      <span className="font-semibold text-purple-300">₹{partner.withdrawals}</span>
                     </div>
-                    <div className="bg-[#0f1419] p-2.5 rounded-xl border border-[#26303d]/50">
+                    <div className="bg-[#0b1220] p-2.5 rounded-xl border border-[#26354a]/50">
                       <span className="text-[10px] text-slate-400 block mb-0.5">Charges Borne</span>
-                      <span className="font-semibold text-amber-200/80">â‚¹{partner.allocated_charges}</span>
+                      <span className="font-semibold text-amber-300">₹{partner.allocated_charges}</span>
                     </div>
                   </div>
 
                   {/* Edit Option for Opening Capital */}
-                  <div className="mt-3.5 pt-2.5 border-t border-[#26303d]/60 flex items-center justify-between text-[11px]">
-                    <span className="text-slate-400">Opening term: â‚¹{partner.opening_capital}</span>
+                  <div className="mt-3.5 pt-2.5 border-t border-[#26354a]/60 flex items-center justify-between text-[11px]">
+                    <span className="text-slate-400">Opening term: ₹{partner.opening_capital}</span>
                     <button
                       onClick={() => {
                         if (dashboard?.partner_balances?.length >= 2) {
@@ -841,9 +841,9 @@ export default function Home() {
                         }
                         setShowEditAgreementModal(true);
                       }}
-                      className="px-2 py-1 rounded bg-[#0f1419] hover:bg-slate-800 text-slate-300 border border-[#26303d] flex items-center gap-1 font-medium transition-colors"
+                      className="px-2 py-1 rounded bg-[#0b1220] hover:bg-slate-800 text-slate-300 border border-[#26354a] flex items-center gap-1 font-medium transition-colors"
                     >
-                      <Edit2 className="w-3 h-3 text-teal-300" />
+                      <Edit2 className="w-3 h-3 text-emerald-400" />
                       <span>Edit Terms / Initial Capital</span>
                     </button>
                   </div>
@@ -853,17 +853,17 @@ export default function Home() {
 
             {/* Pending Approvals Queue Banner with EDIT & CANCEL options */}
             {approvals.length > 0 && (
-              <div className="bg-amber-500/[0.06] border border-amber-400/20 rounded-2xl p-5 shadow-lg">
+              <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-5 shadow-lg">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <AlertTriangle className="w-5 h-5 text-amber-200/85" />
+                    <AlertTriangle className="w-5 h-5 text-amber-400" />
                     <h3 className="font-bold text-white text-sm">
                       Pending Approvals & Submissions ({approvals.length})
                     </h3>
                   </div>
                   <button
                     onClick={() => setActiveTab("approvals")}
-                    className="text-xs text-amber-200/80 hover:text-amber-200 underline font-medium"
+                    className="text-xs text-amber-300 hover:text-amber-200 underline font-medium"
                   >
                     View All
                   </button>
@@ -875,7 +875,7 @@ export default function Home() {
                     return (
                       <div
                         key={app.id}
-                        className="bg-[#171e26] border border-[#26303d] rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+                        className="bg-[#131e30] border border-[#26354a] rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
                       >
                         <div>
                           <div className="flex items-center gap-2">
@@ -884,22 +884,22 @@ export default function Home() {
                             </span>
                             <span className="text-[11px] text-slate-400">
                               submitted by <strong className="text-slate-200">{app.submitter_name}</strong>
-                              {isSelf && <span className="ml-1 text-teal-300 font-semibold">(You)</span>}
+                              {isSelf && <span className="ml-1 text-emerald-400 font-semibold">(You)</span>}
                             </span>
                           </div>
                           <div className="text-xs text-slate-300 mt-1">
                             {app.source_type === "daily_pnl" && (
                               <span>
-                                Date: {app.details.trading_date} â€¢ Net P&L:{" "}
-                                <strong className={parseFloat(app.details.net_pnl || "0") >= 0 ? "text-teal-300" : "text-rose-300/90"}>
-                                  â‚¹{app.details.net_pnl}
+                                Date: {app.details.trading_date} • Net P&L:{" "}
+                                <strong className={parseFloat(app.details.net_pnl || "0") >= 0 ? "text-emerald-400" : "text-rose-400"}>
+                                  ₹{app.details.net_pnl}
                                 </strong>{" "}
-                                (Profit: â‚¹{app.details.gross_profit}, Loss: â‚¹{app.details.gross_loss}, Charges: â‚¹{app.details.charges})
+                                (Profit: ₹{app.details.gross_profit}, Loss: ₹{app.details.gross_loss}, Charges: ₹{app.details.charges})
                               </span>
                             )}
                             {app.source_type === "capital_transaction" && (
                               <span>
-                                {app.details.kind}: <strong className="text-white text-sm">â‚¹{app.details.amount}</strong> on {app.details.transaction_date}
+                                {app.details.kind}: <strong className="text-white text-sm">₹{app.details.amount}</strong> on {app.details.transaction_date}
                               </span>
                             )}
                           </div>
@@ -920,7 +920,7 @@ export default function Home() {
                                     });
                                     setShowEditCapitalModal(true);
                                   }}
-                                  className="px-2.5 py-1.5 rounded-lg bg-[#26303d] hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1 border border-slate-600 transition-colors"
+                                  className="px-2.5 py-1.5 rounded-lg bg-[#26354a] hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1 border border-slate-600 transition-colors"
                                 >
                                   <Edit2 className="w-3.5 h-3.5 text-sky-400" />
                                   <span>Edit Amount</span>
@@ -934,7 +934,7 @@ export default function Home() {
                                     handleCancelDaily(app.source_id);
                                   }
                                 }}
-                                className="px-2.5 py-1.5 rounded-lg bg-rose-500/12 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold flex items-center gap-1 border border-rose-400/20 transition-colors"
+                                className="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold flex items-center gap-1 border border-rose-500/30 transition-colors"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                                 <span>Cancel / Delete</span>
@@ -944,13 +944,13 @@ export default function Home() {
                             <>
                               <button
                                 onClick={() => handleApprove(app.id)}
-                                className="px-3.5 py-1.5 rounded-lg bg-teal-600/90 hover:bg-teal-500/90 text-slate-50 text-xs font-bold transition-colors"
+                                className="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#0b1220] text-xs font-bold transition-colors"
                               >
                                 Approve
                               </button>
                               <button
                                 onClick={() => handleReject(app.id)}
-                                className="px-3.5 py-1.5 rounded-lg bg-rose-500/12 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold border border-rose-400/20 transition-colors"
+                                className="px-3.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold border border-rose-500/30 transition-colors"
                               >
                                 Reject
                               </button>
@@ -965,7 +965,7 @@ export default function Home() {
             )}
 
             {/* Recent Daily PnLs */}
-            <div className="bg-[#171e26] border border-[#26303d] rounded-2xl p-5 shadow-lg">
+            <div className="bg-[#131e30] border border-[#26354a] rounded-2xl p-5 shadow-lg">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-white text-base">Recent Daily Records</h3>
                 <button
@@ -978,13 +978,13 @@ export default function Home() {
 
               {dailyPnLs.length === 0 ? (
                 <div className="text-center py-8 text-slate-400 text-xs">
-                  No trading days recorded yet. Click <strong className="text-teal-300">+ Daily P&L</strong> to record your first trading session.
+                  No trading days recorded yet. Click <strong className="text-emerald-400">+ Daily P&L</strong> to record your first trading session.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-[#26303d] text-slate-400 uppercase text-[10px]">
+                      <tr className="border-b border-[#26354a] text-slate-400 uppercase text-[10px]">
                         <th className="pb-2.5">Date</th>
                         <th className="pb-2.5">Mode</th>
                         <th className="pb-2.5">Gross Profit</th>
@@ -994,24 +994,24 @@ export default function Home() {
                         <th className="pb-2.5">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#26303d]/50">
+                    <tbody className="divide-y divide-[#26354a]/50">
                       {dailyPnLs.slice(0, 5).map((d) => (
                         <tr key={d.id} className="hover:bg-slate-800/20">
                           <td className="py-3 font-semibold text-white">{d.trading_date}</td>
                           <td className="py-3 capitalize text-slate-300">{d.source_mode}</td>
-                          <td className="py-3 text-teal-300 font-semibold">â‚¹{d.gross_profit}</td>
-                          <td className="py-3 text-rose-300/90 font-semibold">â‚¹{d.gross_loss}</td>
-                          <td className="py-3 text-amber-200/80">â‚¹{d.charges}</td>
-                          <td className={`py-3 font-bold ${parseFloat(d.net_pnl) >= 0 ? "text-teal-300" : "text-rose-300/90"}`}>
-                            {parseFloat(d.net_pnl) >= 0 ? "+" : ""}â‚¹{d.net_pnl}
+                          <td className="py-3 text-emerald-400 font-semibold">₹{d.gross_profit}</td>
+                          <td className="py-3 text-rose-400 font-semibold">₹{d.gross_loss}</td>
+                          <td className="py-3 text-amber-300">₹{d.charges}</td>
+                          <td className={`py-3 font-bold ${parseFloat(d.net_pnl) >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
+                            {parseFloat(d.net_pnl) >= 0 ? "+" : ""}₹{d.net_pnl}
                           </td>
                           <td className="py-3">
                             <span
                               className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase ${
                                 d.status === "approved"
-                                  ? "bg-emerald-500/20 text-emerald-300 border border-teal-500/25"
+                                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
                                   : d.status === "pending_approval"
-                                  ? "bg-amber-500/20 text-amber-200/80 border border-amber-400/20"
+                                  ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
                                   : "bg-slate-800 text-slate-400 border border-slate-700"
                               }`}
                             >
@@ -1030,7 +1030,7 @@ export default function Home() {
 
         {/* Tab 2: Journal */}
         {activeTab === "journal" && (
-          <div className="bg-[#171e26] border border-[#26303d] rounded-2xl p-6 shadow-lg">
+          <div className="bg-[#131e30] border border-[#26354a] rounded-2xl p-6 shadow-lg">
             <h3 className="font-bold text-white text-lg mb-4">Trading Journal & Daily P&L</h3>
             {dailyPnLs.length === 0 ? (
               <div className="text-center py-12 text-slate-400 text-sm">No records found.</div>
@@ -1038,7 +1038,7 @@ export default function Home() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#26303d] text-slate-400 uppercase text-[10px]">
+                    <tr className="border-b border-[#26354a] text-slate-400 uppercase text-[10px]">
                       <th className="pb-3">Date</th>
                       <th className="pb-3">Source</th>
                       <th className="pb-3">Gross Profit</th>
@@ -1051,7 +1051,7 @@ export default function Home() {
                       <th className="pb-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#26303d]/50">
+                  <tbody className="divide-y divide-[#26354a]/50">
                     {dailyPnLs.map((d) => {
                       const half = (parseFloat(d.net_pnl) * 0.5).toFixed(2);
                       const isOwner = d.submitted_by_id === user.id;
@@ -1060,20 +1060,20 @@ export default function Home() {
                         <tr key={d.id} className="hover:bg-slate-800/30">
                           <td className="py-3.5 font-semibold text-white">{d.trading_date}</td>
                           <td className="py-3.5 capitalize text-slate-300">{d.source_mode}</td>
-                          <td className="py-3.5 text-teal-300 font-semibold">â‚¹{d.gross_profit}</td>
-                          <td className="py-3.5 text-rose-300/90 font-semibold">â‚¹{d.gross_loss}</td>
-                          <td className="py-3.5 text-amber-200/80">â‚¹{d.charges}</td>
-                          <td className={`py-3.5 font-bold ${parseFloat(d.net_pnl) >= 0 ? "text-teal-300" : "text-rose-300/90"}`}>
-                            {parseFloat(d.net_pnl) >= 0 ? "+" : ""}â‚¹{d.net_pnl}
+                          <td className="py-3.5 text-emerald-400 font-semibold">₹{d.gross_profit}</td>
+                          <td className="py-3.5 text-rose-400 font-semibold">₹{d.gross_loss}</td>
+                          <td className="py-3.5 text-amber-300">₹{d.charges}</td>
+                          <td className={`py-3.5 font-bold ${parseFloat(d.net_pnl) >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
+                            {parseFloat(d.net_pnl) >= 0 ? "+" : ""}₹{d.net_pnl}
                           </td>
-                          <td className="py-3.5 text-slate-300">â‚¹{half}</td>
-                          <td className="py-3.5 text-slate-300">â‚¹{half}</td>
+                          <td className="py-3.5 text-slate-300">₹{half}</td>
+                          <td className="py-3.5 text-slate-300">₹{half}</td>
                           <td className="py-3.5">
                             <span
                               className={`px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase ${
                                 d.status === "approved"
-                                  ? "bg-emerald-500/20 text-emerald-300 border border-teal-500/25"
-                                  : "bg-amber-500/20 text-amber-200/80 border border-amber-400/20"
+                                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                  : "bg-amber-500/20 text-amber-300 border border-amber-500/30"
                               }`}
                             >
                               {d.status.replace("_", " ")}
@@ -1084,7 +1084,7 @@ export default function Home() {
                               <button
                                 onClick={() => handleCancelDaily(d.id)}
                                 title="Cancel pending entry"
-                                className="p-1 rounded bg-rose-500/10 text-rose-300/90 hover:bg-rose-500/12 border border-rose-500/20"
+                                className="p-1 rounded bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 border border-rose-500/20"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -1102,7 +1102,7 @@ export default function Home() {
 
         {/* Tab 3: Approvals Queue */}
         {activeTab === "approvals" && (
-          <div className="bg-[#171e26] border border-[#26303d] rounded-2xl p-6 shadow-lg space-y-4">
+          <div className="bg-[#131e30] border border-[#26354a] rounded-2xl p-6 shadow-lg space-y-4">
             <h3 className="font-bold text-white text-lg">Approvals & Pending Queue</h3>
             {approvals.length === 0 ? (
               <div className="text-center py-12 text-slate-400 text-sm">
@@ -1115,7 +1115,7 @@ export default function Home() {
                   return (
                     <div
                       key={app.id}
-                      className="bg-[#0f1419] border border-[#26303d] rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                      className="bg-[#0b1220] border border-[#26354a] rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
                     >
                       <div>
                         <div className="flex items-center gap-2 mb-1">
@@ -1124,21 +1124,21 @@ export default function Home() {
                           </span>
                           <span className="text-xs text-slate-400">
                             Submitted by <strong className="text-slate-200">{app.submitter_name}</strong>
-                            {isSelf && <span className="ml-1 text-teal-300 font-semibold">(You)</span>}
+                            {isSelf && <span className="ml-1 text-emerald-400 font-semibold">(You)</span>}
                           </span>
                         </div>
                         <div className="text-xs text-slate-300 space-y-0.5">
                           {app.source_type === "daily_pnl" && (
                             <div>
-                              Trading Date: <strong>{app.details.trading_date}</strong> â€¢ Gross Profit: â‚¹{app.details.gross_profit} â€¢ Gross Loss: â‚¹{app.details.gross_loss} â€¢ Charges: â‚¹{app.details.charges} â€¢ Net:{" "}
-                              <strong className={parseFloat(app.details.net_pnl || "0") >= 0 ? "text-teal-300" : "text-rose-300/90"}>
-                                â‚¹{app.details.net_pnl}
+                              Trading Date: <strong>{app.details.trading_date}</strong> • Gross Profit: ₹{app.details.gross_profit} • Gross Loss: ₹{app.details.gross_loss} • Charges: ₹{app.details.charges} • Net:{" "}
+                              <strong className={parseFloat(app.details.net_pnl || "0") >= 0 ? "text-emerald-400" : "text-rose-400"}>
+                                ₹{app.details.net_pnl}
                               </strong>
                             </div>
                           )}
                           {app.source_type === "capital_transaction" && (
                             <div>
-                              Transaction: <strong>{app.details.kind}</strong> of <strong className="text-white text-sm">â‚¹{app.details.amount}</strong> on {app.details.transaction_date}
+                              Transaction: <strong>{app.details.kind}</strong> of <strong className="text-white text-sm">₹{app.details.amount}</strong> on {app.details.transaction_date}
                             </div>
                           )}
                         </div>
@@ -1158,7 +1158,7 @@ export default function Home() {
                                   });
                                   setShowEditCapitalModal(true);
                                 }}
-                                className="px-3 py-1.5 rounded-lg bg-[#171e26] hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 border border-slate-600 transition-colors"
+                                className="px-3 py-1.5 rounded-lg bg-[#131e30] hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 border border-slate-600 transition-colors"
                               >
                                 <Edit2 className="w-3.5 h-3.5 text-sky-400" />
                                 <span>Edit</span>
@@ -1172,7 +1172,7 @@ export default function Home() {
                                   handleCancelDaily(app.source_id);
                                 }
                               }}
-                              className="px-3 py-1.5 rounded-lg bg-rose-500/12 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold flex items-center gap-1.5 border border-rose-400/20 transition-colors"
+                              className="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold flex items-center gap-1.5 border border-rose-500/30 transition-colors"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                               <span>Cancel</span>
@@ -1182,13 +1182,13 @@ export default function Home() {
                           <>
                             <button
                               onClick={() => handleApprove(app.id)}
-                              className="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-teal-600/90 hover:bg-teal-500/90 text-slate-50 text-xs font-bold transition-colors"
+                              className="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#0b1220] text-xs font-bold transition-colors"
                             >
                               Approve & Post
                             </button>
                             <button
                               onClick={() => handleReject(app.id)}
-                              className="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-rose-500/12 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold border border-rose-400/20 transition-colors"
+                              className="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold border border-rose-500/30 transition-colors"
                             >
                               Reject
                             </button>
@@ -1205,7 +1205,7 @@ export default function Home() {
 
         {/* Tab 4: Ledger & Double-Entry */}
         {activeTab === "ledger" && (
-          <div className="bg-[#171e26] border border-[#26303d] rounded-2xl p-6 shadow-lg space-y-4">
+          <div className="bg-[#131e30] border border-[#26354a] rounded-2xl p-6 shadow-lg space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-white text-lg">General Ledger (Double-Entry)</h3>
@@ -1218,13 +1218,13 @@ export default function Home() {
             ) : (
               <div className="space-y-4">
                 {ledger.map((tx) => (
-                  <div key={tx.id} className="bg-[#0f1419] border border-[#26303d] rounded-xl p-4">
-                    <div className="flex items-center justify-between border-b border-[#26303d] pb-2 mb-3">
+                  <div key={tx.id} className="bg-[#0b1220] border border-[#26354a] rounded-xl p-4">
+                    <div className="flex items-center justify-between border-b border-[#26354a] pb-2 mb-3">
                       <div>
                         <span className="text-xs font-bold text-white">{tx.description}</span>
                         <span className="text-[11px] text-slate-400 block">Effective Date: {tx.effective_date}</span>
                       </div>
-                      <span className="text-[10px] uppercase font-semibold text-teal-300 bg-teal-500/10 px-2 py-0.5 rounded border border-teal-500/25">
+                      <span className="text-[10px] uppercase font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">
                         {tx.source_type}
                       </span>
                     </div>
@@ -1235,11 +1235,11 @@ export default function Home() {
                           <tr className="text-slate-400 uppercase text-[10px]">
                             <th className="pb-1">Account</th>
                             <th className="pb-1">Type</th>
-                            <th className="pb-1 text-right">Debit (â‚¹)</th>
-                            <th className="pb-1 text-right">Credit (â‚¹)</th>
+                            <th className="pb-1 text-right">Debit (₹)</th>
+                            <th className="pb-1 text-right">Credit (₹)</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#26303d]/40">
+                        <tbody className="divide-y divide-[#26354a]/40">
                           {tx.entries.map((e) => (
                             <tr key={e.id}>
                               <td className="py-1.5 font-medium text-white">{e.account_name}</td>
@@ -1253,11 +1253,11 @@ export default function Home() {
                     </div>
 
                     {tx.allocations?.length > 0 && (
-                      <div className="pt-2 border-t border-[#26303d]/40 text-[11px] text-slate-400 flex items-center gap-4">
+                      <div className="pt-2 border-t border-[#26354a]/40 text-[11px] text-slate-400 flex items-center gap-4">
                         <span className="font-semibold text-slate-300">Partner Allocations:</span>
                         {tx.allocations.map((a, i) => (
-                          <span key={i} className="bg-[#171e26] px-2 py-0.5 rounded border border-[#26303d]">
-                            Partner {i === 0 ? "A" : "B"}: <strong className="text-white">â‚¹{a.net_amount}</strong>
+                          <span key={i} className="bg-[#131e30] px-2 py-0.5 rounded border border-[#26354a]">
+                            Partner {i === 0 ? "A" : "B"}: <strong className="text-white">₹{a.net_amount}</strong>
                           </span>
                         ))}
                       </div>
@@ -1273,7 +1273,7 @@ export default function Home() {
       {/* Modal 1: Quick Daily P&L */}
       {showQuickModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="w-full max-w-lg bg-[#171e26] border border-[#26303d] rounded-2xl p-6 shadow-2xl">
+          <div className="w-full max-w-lg bg-[#131e30] border border-[#26354a] rounded-2xl p-6 shadow-2xl">
             <h3 className="text-lg font-bold text-white mb-1">Quick Daily P&L Entry</h3>
             <p className="text-xs text-slate-400 mb-4">Enter realized summary for the trading session.</p>
 
@@ -1285,57 +1285,57 @@ export default function Home() {
                   required
                   value={tradingDate}
                   onChange={(e) => setTradingDate(e.target.value)}
-                  className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white"
+                  className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white"
                 />
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs text-slate-300 mb-1">Gross Profit (â‚¹)</label>
+                  <label className="block text-xs text-slate-300 mb-1">Gross Profit (₹)</label>
                   <input
                     type="number"
                     step="0.01"
                     min="0"
                     value={grossProfit}
                     onChange={(e) => setGrossProfit(e.target.value)}
-                    className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-teal-300 font-bold"
+                    className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-emerald-400 font-bold"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-300 mb-1">Gross Loss (â‚¹)</label>
+                  <label className="block text-xs text-slate-300 mb-1">Gross Loss (₹)</label>
                   <input
                     type="number"
                     step="0.01"
                     min="0"
                     value={grossLoss}
                     onChange={(e) => setGrossLoss(e.target.value)}
-                    className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-rose-300/90 font-bold"
+                    className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-rose-400 font-bold"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-300 mb-1">Charges (â‚¹)</label>
+                  <label className="block text-xs text-slate-300 mb-1">Charges (₹)</label>
                   <input
                     type="number"
                     step="0.01"
                     min="0"
                     value={charges}
                     onChange={(e) => setCharges(e.target.value)}
-                    className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-amber-200/80 font-bold"
+                    className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-amber-300 font-bold"
                   />
                 </div>
               </div>
 
               {/* Live Preview Box */}
-              <div className="bg-[#0f1419] border border-[#26303d] rounded-xl p-3.5 space-y-2">
+              <div className="bg-[#0b1220] border border-[#26354a] rounded-xl p-3.5 space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-400">Calculated Net P&L:</span>
-                  <span className={`font-bold text-sm ${previewNet >= 0 ? "text-teal-300" : "text-rose-300/90"}`}>
-                    {previewNet >= 0 ? "+" : ""}â‚¹{previewNet.toFixed(2)}
+                  <span className={`font-bold text-sm ${previewNet >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
+                    {previewNet >= 0 ? "+" : ""}₹{previewNet.toFixed(2)}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-[#26303d]/60">
-                  <span>Partner A Share (50%): <strong className="text-white">â‚¹{previewShareA}</strong></span>
-                  <span>Partner B Share (50%): <strong className="text-white">â‚¹{previewShareB}</strong></span>
+                <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-[#26354a]/60">
+                  <span>Partner A Share (50%): <strong className="text-white">₹{previewShareA}</strong></span>
+                  <span>Partner B Share (50%): <strong className="text-white">₹{previewShareB}</strong></span>
                 </div>
               </div>
 
@@ -1346,7 +1346,7 @@ export default function Home() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="e.g. Nifty expiry expiry day trades..."
-                  className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500"
+                  className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500"
                 ></textarea>
               </div>
 
@@ -1354,13 +1354,13 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setShowQuickModal(false)}
-                  className="flex-1 py-2.5 rounded-lg bg-[#26303d] text-slate-300 text-xs font-semibold hover:bg-slate-700"
+                  className="flex-1 py-2.5 rounded-lg bg-[#26354a] text-slate-300 text-xs font-semibold hover:bg-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 rounded-lg bg-teal-600/90 text-slate-50 text-xs font-bold hover:bg-teal-500/90 transition-colors"
+                  className="flex-1 py-2.5 rounded-lg bg-emerald-500 text-[#0b1220] text-xs font-bold hover:bg-emerald-400 transition-colors"
                 >
                   Submit for Approval
                 </button>
@@ -1373,7 +1373,7 @@ export default function Home() {
       {/* Modal 2: Capital Transaction */}
       {showCapitalModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="w-full max-w-md bg-[#171e26] border border-[#26303d] rounded-2xl p-6 shadow-2xl">
+          <div className="w-full max-w-md bg-[#131e30] border border-[#26354a] rounded-2xl p-6 shadow-2xl">
             <h3 className="text-lg font-bold text-white mb-1">Capital Transaction</h3>
             <p className="text-xs text-slate-400 mb-4">Record partner deposits or withdrawals.</p>
 
@@ -1383,11 +1383,11 @@ export default function Home() {
                 <select
                   value={capMemberId}
                   onChange={(e) => setCapMemberId(e.target.value)}
-                  className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white"
+                  className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white"
                 >
                   {dashboard?.partner_balances?.map((p) => (
                     <option key={p.user_id} value={p.user_id}>
-                      {p.display_name} (Current Balance: â‚¹{p.balance})
+                      {p.display_name} (Current Balance: ₹{p.balance})
                     </option>
                   ))}
                 </select>
@@ -1399,14 +1399,14 @@ export default function Home() {
                   <select
                     value={capKind}
                     onChange={(e) => setCapKind(e.target.value as any)}
-                    className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white"
+                    className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white"
                   >
                     <option value="DEPOSIT">Deposit</option>
                     <option value="WITHDRAWAL">Withdrawal</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-300 mb-1">Amount (â‚¹)</label>
+                  <label className="block text-xs text-slate-300 mb-1">Amount (₹)</label>
                   <input
                     type="number"
                     step="0.01"
@@ -1414,7 +1414,7 @@ export default function Home() {
                     required
                     value={capAmount}
                     onChange={(e) => setCapAmount(e.target.value)}
-                    className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white font-bold"
+                    className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white font-bold"
                   />
                 </div>
               </div>
@@ -1426,7 +1426,7 @@ export default function Home() {
                   value={capNotes}
                   onChange={(e) => setCapNotes(e.target.value)}
                   placeholder="e.g. Bank transfer ref..."
-                  className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-xs text-white"
+                  className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-xs text-white"
                 />
               </div>
 
@@ -1434,13 +1434,13 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setShowCapitalModal(false)}
-                  className="flex-1 py-2 rounded-lg bg-[#26303d] text-slate-300 text-xs hover:bg-slate-700"
+                  className="flex-1 py-2 rounded-lg bg-[#26354a] text-slate-300 text-xs hover:bg-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2 rounded-lg bg-indigo-600/85 text-white text-xs font-bold hover:bg-indigo-500/85"
+                  className="flex-1 py-2 rounded-lg bg-purple-500 text-white text-xs font-bold hover:bg-purple-400"
                 >
                   Submit
                 </button>
@@ -1453,7 +1453,7 @@ export default function Home() {
       {/* Modal 3: Edit Capital Transaction */}
       {showEditCapitalModal && editingCapTx && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="w-full max-w-md bg-[#171e26] border border-[#26303d] rounded-2xl p-6 shadow-2xl">
+          <div className="w-full max-w-md bg-[#131e30] border border-[#26354a] rounded-2xl p-6 shadow-2xl">
             <h3 className="text-lg font-bold text-white mb-1">Edit Pending Capital Transaction</h3>
             <p className="text-xs text-slate-400 mb-4">Adjust the amount or type before your partner reviews it.</p>
 
@@ -1464,14 +1464,14 @@ export default function Home() {
                   <select
                     value={editingCapTx.kind}
                     onChange={(e) => setEditingCapTx({ ...editingCapTx, kind: e.target.value as any })}
-                    className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white"
+                    className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white"
                   >
                     <option value="DEPOSIT">Deposit</option>
                     <option value="WITHDRAWAL">Withdrawal</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-300 mb-1">Amount (â‚¹)</label>
+                  <label className="block text-xs text-slate-300 mb-1">Amount (₹)</label>
                   <input
                     type="number"
                     step="0.01"
@@ -1479,7 +1479,7 @@ export default function Home() {
                     required
                     value={editingCapTx.amount}
                     onChange={(e) => setEditingCapTx({ ...editingCapTx, amount: e.target.value })}
-                    className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white font-bold"
+                    className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white font-bold"
                   />
                 </div>
               </div>
@@ -1491,7 +1491,7 @@ export default function Home() {
                   value={editingCapTx.notes}
                   onChange={(e) => setEditingCapTx({ ...editingCapTx, notes: e.target.value })}
                   placeholder="e.g. Corrected amount..."
-                  className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-xs text-white"
+                  className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-xs text-white"
                 />
               </div>
 
@@ -1499,13 +1499,13 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => { setShowEditCapitalModal(false); setEditingCapTx(null); }}
-                  className="flex-1 py-2 rounded-lg bg-[#26303d] text-slate-300 text-xs hover:bg-slate-700"
+                  className="flex-1 py-2 rounded-lg bg-[#26354a] text-slate-300 text-xs hover:bg-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2 rounded-lg bg-sky-600/85 text-white text-xs font-bold hover:bg-sky-500/85"
+                  className="flex-1 py-2 rounded-lg bg-sky-500 text-white text-xs font-bold hover:bg-sky-400"
                 >
                   Save Changes
                 </button>
@@ -1518,7 +1518,7 @@ export default function Home() {
       {/* Modal 4: Edit Opening Terms / Capital */}
       {showEditAgreementModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="w-full max-w-md bg-[#171e26] border border-[#26303d] rounded-2xl p-6 shadow-2xl">
+          <div className="w-full max-w-md bg-[#131e30] border border-[#26354a] rounded-2xl p-6 shadow-2xl">
             <h3 className="text-lg font-bold text-white mb-1">Edit Initial Capital Terms</h3>
             <p className="text-xs text-slate-400 mb-4">
               Correct opening contributions if you haven't given any money yet or typed the wrong amount.
@@ -1527,7 +1527,7 @@ export default function Home() {
             <form onSubmit={handleUpdateAgreementCapital} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs text-slate-300 mb-1">Partner A Capital (â‚¹)</label>
+                  <label className="block text-xs text-slate-300 mb-1">Partner A Capital (₹)</label>
                   <input
                     type="number"
                     step="0.01"
@@ -1535,11 +1535,11 @@ export default function Home() {
                     required
                     value={editCapA}
                     onChange={(e) => setEditCapA(e.target.value)}
-                    className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white font-bold"
+                    className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white font-bold"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-300 mb-1">Partner B Capital (â‚¹)</label>
+                  <label className="block text-xs text-slate-300 mb-1">Partner B Capital (₹)</label>
                   <input
                     type="number"
                     step="0.01"
@@ -1547,26 +1547,26 @@ export default function Home() {
                     required
                     value={editCapB}
                     onChange={(e) => setEditCapB(e.target.value)}
-                    className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white font-bold"
+                    className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white font-bold"
                   />
                 </div>
               </div>
 
-              <div className="p-3 bg-[#0f1419] rounded-xl border border-[#26303d] text-xs text-slate-400">
-                New Total Initial Capital: <strong className="text-white">â‚¹{(parseFloat(editCapA) || 0) + (parseFloat(editCapB) || 0)}</strong>. The double-entry general ledger will be automatically updated to reflect this adjustment.
+              <div className="p-3 bg-[#0b1220] rounded-xl border border-[#26354a] text-xs text-slate-400">
+                New Total Initial Capital: <strong className="text-white">₹{(parseFloat(editCapA) || 0) + (parseFloat(editCapB) || 0)}</strong>. The double-entry general ledger will be automatically updated to reflect this adjustment.
               </div>
 
               <div className="flex gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowEditAgreementModal(false)}
-                  className="flex-1 py-2 rounded-lg bg-[#26303d] text-slate-300 text-xs hover:bg-slate-700"
+                  className="flex-1 py-2 rounded-lg bg-[#26354a] text-slate-300 text-xs hover:bg-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2 rounded-lg bg-teal-600/90 text-slate-50 text-xs font-bold hover:bg-teal-500/90"
+                  className="flex-1 py-2 rounded-lg bg-emerald-500 text-[#0b1220] text-xs font-bold hover:bg-emerald-400"
                 >
                   Update Capital
                 </button>
@@ -1579,7 +1579,7 @@ export default function Home() {
       {/* Modal 5: Invite Partner */}
       {showInviteModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="w-full max-w-md bg-[#171e26] border border-[#26303d] rounded-2xl p-6 shadow-2xl">
+          <div className="w-full max-w-md bg-[#131e30] border border-[#26354a] rounded-2xl p-6 shadow-2xl">
             <h3 className="text-lg font-bold text-white mb-1">Invite Second Partner</h3>
             <p className="text-xs text-slate-400 mb-4">Generate a secure single-use invitation token.</p>
 
@@ -1592,22 +1592,22 @@ export default function Home() {
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="partner2@example.com"
-                  className="w-full bg-[#0f1419] border border-[#26303d] rounded-lg px-3 py-2 text-sm text-white"
+                  className="w-full bg-[#0b1220] border border-[#26354a] rounded-lg px-3 py-2 text-sm text-white"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-lg bg-sky-600/85 hover:bg-sky-500/85 text-[#0f1419] font-bold text-xs"
+                className="w-full py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-[#0b1220] font-bold text-xs"
               >
                 Generate Invitation Token
               </button>
             </form>
 
             {generatedInviteToken && (
-              <div className="mt-4 p-3 rounded-xl bg-[#0f1419] border border-[#26303d] space-y-2">
+              <div className="mt-4 p-3 rounded-xl bg-[#0b1220] border border-[#26354a] space-y-2">
                 <span className="text-[11px] text-slate-400 block font-semibold">Share this single-use token:</span>
-                <div className="p-2 bg-slate-900 rounded font-mono text-xs text-teal-300 break-all select-all">
+                <div className="p-2 bg-slate-900 rounded font-mono text-xs text-emerald-400 break-all select-all">
                   {generatedInviteToken}
                 </div>
                 <p className="text-[10px] text-slate-500">Your partner can paste this token to join the partnership.</p>
@@ -1616,7 +1616,7 @@ export default function Home() {
 
             <button
               onClick={() => { setShowInviteModal(false); setGeneratedInviteToken(null); }}
-              className="w-full mt-4 py-2 rounded-lg bg-[#26303d] text-slate-300 text-xs hover:bg-slate-700"
+              className="w-full mt-4 py-2 rounded-lg bg-[#26354a] text-slate-300 text-xs hover:bg-slate-700"
             >
               Close
             </button>

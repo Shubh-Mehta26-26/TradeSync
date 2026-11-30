@@ -12,15 +12,15 @@
 
 :root {
   color-scheme: dark;
-  --background: #0f1419;
-  --surface: #171e26;
-  --line: #26303d;
-  --text: #dce3ea;
-  --muted: #8b99a8;
-  --positive: #6ee7b7;
-  --negative: #fda4af;
-  --attention: #fcd34d;
-  --brand: #7dd3fc;
+  --background: #0b1220;
+  --surface: #131e30;
+  --line: #26354a;
+  --text: #eaf0f8;
+  --muted: #9aa9bd;
+  --positive: #34d399;
+  --negative: #fb7185;
+  --attention: #fbbf24;
+  --brand: #38bdf8;
 }
 
 @media (prefers-color-scheme: light) {
