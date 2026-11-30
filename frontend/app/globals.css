@@ -8,21 +8,34 @@
   --color-negative: var(--negative);
   --color-attention: var(--attention);
   --color-brand: var(--brand);
-  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   color-scheme: dark;
-  --background: #09090b;
-  --surface: #121216;
-  --line: #27272a;
-  --text: #fafafa;
-  --muted: #a1a1aa;
-  --positive: #10b981;
-  --negative: #f43f5e;
-  --attention: #f59e0b;
-  --brand: #6366f1;
+  --background: #0b1220;
+  --surface: #131e30;
+  --line: #26354a;
+  --text: #eaf0f8;
+  --muted: #9aa9bd;
+  --positive: #34d399;
+  --negative: #fb7185;
+  --attention: #fbbf24;
+  --brand: #38bdf8;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --background: #f3f6fa;
+    --surface: #ffffff;
+    --line: #cad3df;
+    --text: #142033;
+    --muted: #4b5c73;
+    --positive: #047857;
+    --negative: #e11d48;
+    --attention: #92400e;
+    --brand: #0284c7;
+  }
 }
 
 body {
@@ -30,107 +43,11 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-  overflow-x: hidden;
-}
-
-.font-mono-num {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes modalPop {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes drawLine {
-  from {
-    stroke-dashoffset: 2000;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-  }
-  50% {
-    transform: translateY(-10px) scale(1.03);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.25s ease-out both;
-}
-
-.animate-modal-pop {
-  animation: modalPop 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-draw-line {
-  stroke-dasharray: 2000;
-  animation: drawLine 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-float-slow {
-  animation: floatSlow 8s ease-in-out infinite;
-}
-
-/* Subtle custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.2);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.35);
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid #34d399;
-  outline-offset: 2px;
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
